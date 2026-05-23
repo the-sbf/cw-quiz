@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold War Origins — Revision Quiz | Grade 11 History</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+:root{
+  --bg:#0F1118;--card:#181B28;--border:#262A3A;--border2:#343850;
+  --dim:#5A6078;--mid:#8088A0;--light:#A8B0C8;--bright:#D0D8F0;--white:#F0F2FA;
+  --coral:#F06848;--coral-bg:rgba(240,104,72,.1);
+  --green:#38D878;--green-bg:rgba(56,216,120,.1);
+  --gold:#F0B830;--gold-bg:rgba(240,184,48,.1);
+  --blue:#4890F0;--blue-bg:rgba(72,144,240,.1);
+  --purple:#9868E0;--purple-bg:rgba(152,104,224,.1);
+  --acc:#F06848;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{min-height:100vh;background:var(--bg);color:var(--light);font-family:'Source Sans 3',sans-serif;line-height:1.7;}
+.c{max-width:680px;margin:0 auto;padding:1rem;}
+
+/* === HOME === */
+.home-header{text-align:center;padding:3rem 0 1.5rem;}
+.home-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;color:var(--acc);margin-bottom:.8rem;}
+.home-title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2.4rem,7vw,3.5rem);color:var(--white);line-height:1.05;font-style:italic;}
+.home-sub{font-size:1rem;color:var(--dim);font-style:italic;margin-top:.5rem;}
+.home-rule{width:50px;height:3px;background:var(--acc);margin:1.5rem auto;}
+
+.home-intro{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--acc);padding:1.2rem 1.4rem;margin-bottom:1.5rem;}
+.home-intro-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:.4rem;}
+.home-intro p{font-size:1rem;line-height:1.7;}.home-intro strong{color:var(--white);}
+
+.key-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin-bottom:1.5rem;}
+.key-item{padding:.5rem;background:var(--card);border:1px solid var(--border);text-align:center;}
+.chip{display:inline-block;padding:.15rem .4rem;font-family:'JetBrains Mono',monospace;font-size:.55rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.chip-r{background:var(--blue-bg);color:var(--blue);}.chip-u{background:var(--green-bg);color:var(--green);}.chip-an{background:var(--purple-bg);color:var(--purple);}.chip-e{background:var(--coral-bg);color:var(--coral);}.chip-ap{background:var(--gold-bg);color:var(--gold);}
+.key-desc{font-size:.68rem;color:var(--dim);margin-top:.2rem;}
+
+.all-btn{display:block;width:100%;padding:1.2rem;background:var(--acc);color:var(--white);border:none;cursor:pointer;font-family:'DM Serif Display',Georgia,serif;font-size:1.3rem;font-style:italic;text-align:center;transition:all .2s;margin-bottom:.8rem;}
+.all-btn:hover{filter:brightness(1.1);transform:translateY(-2px);}
+.sect-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);text-align:center;margin-bottom:.8rem;}
+.sect-list{display:flex;flex-direction:column;gap:.4rem;}
+.sect-btn{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;background:var(--card);border:1px solid var(--border);color:var(--light);cursor:pointer;font-family:inherit;text-align:left;transition:all .2s;width:100%;}
+.sect-btn:hover{border-color:var(--acc);transform:translateX(3px);}
+.sect-num{font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--acc);font-style:italic;min-width:24px;}
+.sect-info{flex:1;}.sect-title{font-size:1rem;font-weight:600;color:var(--white);}.sect-sub{font-size:.75rem;color:var(--dim);}
+.sect-arrow{color:var(--acc);font-size:1rem;}
+
+/* === HUD === */
+.hud{position:sticky;top:0;z-index:50;background:rgba(15,17,24,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.5rem 0;margin:0 -1rem;padding-left:1rem;padding-right:1rem;}
+.hud-row{display:flex;align-items:center;justify-content:space-between;max-width:680px;margin:0 auto;}
+.hud-left{display:flex;align-items:center;gap:.6rem;}
+.hud-progress-bg{width:120px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.hud-progress-fill{height:100%;background:var(--acc);border-radius:3px;transition:width .4s ease;}
+.hud-count{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);}
+.hud-right{display:flex;align-items:center;gap:.8rem;}
+.hud-streak{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--dim);transition:all .3s;}
+.hud-streak.hot{color:var(--gold);}.hud-streak.fire{color:var(--coral);font-weight:600;}
+.hud-score{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--green);}
+
+/* XP popup */
+.xp-pop{position:fixed;top:35%;left:50%;transform:translate(-50%,0);font-family:'JetBrains Mono',monospace;font-size:1.8rem;font-weight:600;pointer-events:none;z-index:200;animation:xpUp 1s ease-out forwards;}
+.xp-pop.good{color:var(--green);}.xp-pop.great{color:var(--gold);}.xp-pop.miss{color:var(--coral);}
+@keyframes xpUp{0%{opacity:1;transform:translate(-50%,0) scale(.8);}50%{opacity:1;transform:translate(-50%,-25px) scale(1.15);}100%{opacity:0;transform:translate(-50%,-45px) scale(.9);}}
+
+/* Commentary */
+.commentary{text-align:center;padding:.5rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--mid);animation:comIn .4s ease;min-height:1.5rem;}
+@keyframes comIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+
+/* === QUESTION === */
+.q-wrap{margin-top:.8rem;}
+.q-card{background:var(--card);border:1px solid var(--border);padding:1.4rem;margin-bottom:.8rem;transition:box-shadow .4s ease;}
+.q-card.flash-ok{animation:glowG .6s ease;}
+.q-card.flash-no{animation:glowR .6s ease;}
+@keyframes glowG{0%,100%{box-shadow:none;}40%{box-shadow:0 0 25px rgba(56,216,120,.25);}}
+@keyframes glowR{0%,100%{box-shadow:none;}40%{box-shadow:0 0 25px rgba(240,104,72,.25);}}
+.q-meta{display:flex;align-items:center;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap;}
+.q-section{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);}
+.q-text{font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;color:var(--white);line-height:1.5;margin-bottom:1rem;}
+.q-opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--border);color:var(--light);padding:.8rem 1rem .8rem 2.5rem;margin-bottom:.4rem;font-size:1rem;line-height:1.5;cursor:pointer;transition:all .15s;position:relative;}
+.q-opt::before{content:attr(data-l);position:absolute;left:.9rem;top:50%;transform:translateY(-50%);font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--dim);font-weight:600;}
+.q-opt:hover:not(.lk){border-color:var(--acc);color:var(--white);}
+.q-opt.sel{border-color:var(--acc);background:var(--coral-bg);color:var(--white);}
+.q-opt.cr{border-color:var(--green);background:var(--green-bg);color:var(--white);}
+.q-opt.cr::after{content:'✓';position:absolute;right:.9rem;top:50%;transform:translateY(-50%);color:var(--green);font-weight:bold;font-size:1.1rem;}
+.q-opt.wr{border-color:var(--coral);background:var(--coral-bg);color:var(--dim);text-decoration:line-through;}
+.q-opt.lk{cursor:default;}
+
+/* Feedback */
+.q-fb{background:var(--bg);border:1px solid var(--border);padding:1rem 1.2rem;margin-top:.6rem;animation:comIn .3s ease;}
+.q-fb-v{font-family:'JetBrains Mono',monospace;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:.4rem;}
+.q-fb-v.c{color:var(--green);}.q-fb-v.w{color:var(--coral);}
+.q-fb p{font-size:.95rem;line-height:1.7;color:var(--light);}.q-fb strong{color:var(--white);}
+.q-fb-tip{margin-top:.5rem;padding-top:.5rem;border-top:1px solid var(--border);font-size:.82rem;color:var(--gold);font-style:italic;}
+.q-fb-tip::before{content:'⚡ EXAM TIP: ';font-style:normal;font-weight:600;}
+
+/* Nav */
+.q-nav{display:flex;justify-content:flex-end;margin-top:.8rem;}
+
+/* Buttons */
+.btn-p{display:inline-block;background:var(--acc);color:var(--white);border:none;padding:.8rem 2rem;font-family:'Source Sans 3',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-p:hover{filter:brightness(1.1);transform:translateY(-1px);}.btn-p:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.btn-s{display:inline-block;background:transparent;color:var(--dim);border:1px solid var(--border);padding:.6rem 1.2rem;font-size:.85rem;cursor:pointer;transition:all .2s;}
+.btn-s:hover{color:var(--white);border-color:var(--mid);}
+
+/* === RESULTS === */
+.res-header{text-align:center;padding:2rem 0 1rem;}
+.res-big{font-family:'DM Serif Display',Georgia,serif;font-size:4rem;color:var(--white);line-height:1;}
+.res-den{font-size:1.5rem;color:var(--dim);}
+.res-pct{font-size:1.3rem;color:var(--mid);margin-top:.3rem;}
+.res-badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .8rem;margin-top:.6rem;}
+.res-badge.strong{background:var(--green-bg);color:var(--green);}.res-badge.building{background:var(--gold-bg);color:var(--gold);}.res-badge.developing{background:var(--coral-bg);color:var(--coral);}
+.res-msg{font-size:1.05rem;color:var(--mid);margin-top:.8rem;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.6;}
+
+.bd{margin:1.5rem 0;}
+.bd-title{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);margin-bottom:.5rem;}
+.bd-row{display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--border);}
+.bd-label{font-size:.92rem;color:var(--light);display:flex;align-items:center;gap:.4rem;}
+.bd-bar-bg{flex:1;height:4px;background:var(--border);border-radius:2px;margin:0 .8rem;max-width:120px;}
+.bd-bar{height:100%;border-radius:2px;transition:width .6s ease;}
+.bd-bar.good{background:var(--green);}.bd-bar.ok{background:var(--gold);}.bd-bar.weak{background:var(--coral);}
+.bd-score{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;min-width:3rem;text-align:right;}
+.bd-score.good{color:var(--green);}.bd-score.ok{color:var(--gold);}.bd-score.weak{color:var(--coral);}
+
+@media(max-width:500px){.c{padding:.7rem;}.key-row{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<div class="c" id="app"></div>
+<script>
+var QS=[
+  {s:'The Hook',d:'r',q:'Why was the Cold War called "cold"?',o:['Because it was fought mainly through economic sanctions and trade restrictions between the two blocs','Because the USA and USSR never fought each other directly — nuclear weapons made direct conflict suicidal','Because the conflict remained frozen at the diplomatic level without affecting ordinary civilians','Because both sides relied exclusively on espionage, keeping the conflict hidden from public view'],c:1,fb:'Nuclear weapons created Mutually Assured Destruction (MAD). Direct war meant mutual annihilation, so the conflict was fought through proxy wars, propaganda, espionage, and arms races.',tip:'Explain WHY they didn\'t fight directly (MAD), then explain how the conflict WAS fought.'},
+  {s:'The Hook',d:'u',q:'How did the Cold War specifically affect South Africa?',o:['South Africa stayed neutral throughout and was largely unaffected by Cold War politics','The apartheid government aligned with the West as anti-communist while the ANC received Soviet support — Cold War politics shaped both sides of the struggle','The USSR directly invaded South Africa in 1960 to install a communist government','South Africa formally joined the Warsaw Pact and became the USSR\'s main ally in Africa'],c:1,fb:'The apartheid government used anti-communism to justify its rule and gain Western support. The ANC received Soviet backing. Cold War frameworks shaped both oppression and resistance in South Africa.',tip:'Linking the Cold War to SA\'s liberation struggle shows the exam you understand the global reach of the conflict.'},
+  {s:'The Hook',d:'u',q:'What does Mutually Assured Destruction (MAD) mean?',o:['A formal treaty between the superpowers to gradually reduce their nuclear arsenals through negotiation','The reality that if either side launches nuclear weapons, both will be destroyed by retaliatory strikes — making first use suicidal','A United Nations resolution that successfully banned the use of nuclear weapons in international warfare','The economic strategy of bankrupting the opposing superpower through unsustainable military spending'],c:1,fb:'MAD was not a treaty or agreement — it was a terrifying reality. Both sides knew launching nuclear weapons would trigger retaliatory strikes destroying them both. This paradoxically prevented direct conflict.',tip:'Know MAD as a concept, not just an acronym. It explains the central paradox of the Cold War.'},
+  {s:'The Alliance',d:'u',q:'Why do historians describe the wartime alliance as a "marriage of convenience"?',o:['Both countries shared identical political values and cooperated because their systems were naturally compatible','They needed each other to defeat Germany but disagreed on almost everything else — the alliance was built on necessity, not shared values, and was always likely to collapse','Roosevelt and Stalin developed a close personal friendship that formed the real foundation of the alliance','Britain pressured both countries into an alliance neither wanted, creating resentment from the start'],c:1,fb:'A "marriage of convenience" survives only as long as the convenience does. Once Hitler was defeated, the shared necessity vanished and the underlying ideological incompatibility became dominant.',tip:'When the exam uses a phrase like "marriage of convenience," explain its IMPLICATION — that the alliance was fragile and temporary.'},
+  {s:'The Alliance',d:'an',q:'The USSR lost 20 million people in WWII. How should this fact be used in an essay about Cold War origins?',o:['It demonstrates the USSR was too devastated to pose any real threat, proving the Cold War was an American overreaction','It provides essential context for understanding Stalin\'s demand for a buffer zone — driven partly by genuine security fears after near-annihilation, not just ideological expansion','It has no place in a Cold War essay because military casualties are a separate topic from post-war politics','It conclusively proves Stalin was justified in controlling Eastern Europe and Western criticism was illegitimate'],c:1,fb:'The losses explain Soviet MOTIVATION without automatically justifying Soviet ACTIONS. Post-revisionists argue this context is essential for understanding Soviet behaviour.',tip:'Use it as context: "The devastating losses help explain Stalin\'s demand for a buffer zone, though they do not justify imposing communist governments on unwilling populations."'},
+  {s:'The Alliance',d:'r',q:'What were the key agreements at the Yalta Conference (February 1945)?',o:['Germany would remain united under Allied occupation with national elections within twelve months','Germany and Berlin divided into four zones, free elections in Eastern Europe, United Nations established, Nazi war criminals to be tried','The USSR would completely withdraw from Eastern Europe in exchange for receiving Marshall Plan aid','Germany would pay $50 billion in reparations to be divided equally among the four Allied powers'],c:1,fb:'Know the Yalta agreements: four zones for Germany, four zones for Berlin, free elections in Eastern Europe, UN established, war crimes trials, reparations committee, USSR joins war against Japan.',tip:'The Yalta election promise is crucial — Stalin broke it, which became a key cause of the breakdown.'},
+  {s:'The Alliance',d:'an',q:'Why were capitalism and communism considered fundamentally incompatible rather than simply different?',o:['Both systems pursued economic growth but disagreed about the ideal pace of industrial modernisation','They offered directly opposing answers to fundamental questions — who owns property, how the economy runs, how much freedom people need — making structural compromise impossible','Both systems could coexist peacefully but ambitious individual leaders deliberately turned them into enemies','They were primarily cultural differences rooted in Eastern collectivism versus Western individualism'],c:1,fb:'Capitalism says private property is a fundamental right. Communism says private property is the fundamental problem. You cannot compromise between these positions.',tip:'Explain the TENSION — why each side saw the other as an existential threat, not just a different preference.'},
+  {s:'The Breakdown',d:'u',q:'Why did the atmosphere change dramatically between Yalta (Feb 1945) and Potsdam (July 1945)?',o:['The atomic bomb was the sole cause — the USA no longer needed Soviet cooperation once it had nuclear superiority','Several factors combined and reinforced each other: Truman replaced Roosevelt, the bomb shifted the power balance, Stalin broke election promises, reparations disputes created deep resentment','Stalin fundamentally changed his strategic goals between the two conferences, pivoting from cooperation to domination','The Western allies deliberately orchestrated the breakdown at Potsdam as a pretext for starting the Cold War'],c:1,fb:'No single cause is sufficient. Truman\'s hostility, the bomb, broken promises, and reparations disputes all REINFORCED each other. Multi-causal analysis is what the exam rewards.',tip:'Structure: (1) leadership change, (2) the bomb, (3) broken elections, (4) reparations. Show how each factor made the others worse.'},
+  {s:'The Breakdown',d:'an',q:'Churchill says "iron curtain," "ancient states," "famous cities." What is the effect of this language?',o:['He is using geographic precision to help his audience visualise exactly which specific countries are under Soviet control','He is choosing emotionally charged language — "iron curtain" implies permanence and imprisonment, while "ancient" and "famous" makes the audience feel European civilisation itself is under threat','He is deliberately echoing the language of the wartime alliance to remind the audience they once fought alongside the USSR','He is using deliberately understated and restrained language to raise concerns without provoking a direct confrontation'],c:1,fb:'Churchill was not trying to be precise or restrained — he was trying to be PERSUASIVE. "Iron curtain" was revolutionary rhetoric that created an entirely new Cold War metaphor.',tip:'"Churchill uses the metaphor to suggest Soviet control is permanent" = analysis. "Churchill says there is an iron curtain" = description. The exam rewards the first.'},
+  {s:'The Breakdown',d:'an',q:'Comparing Churchill\'s speech and Stalin\'s Pravda response, what do they reveal about the Cold War?',o:['Churchill presents evidence-based analysis of Soviet actions while Stalin relies on emotional personal attacks, proving Western arguments were stronger','Both leaders use carefully chosen language to frame the other as the aggressor — Churchill implies imprisonment and loss of civilisation, Stalin implies warmongering and resemblance to Hitler','Stalin\'s response is more historically accurate because the USSR genuinely was invaded through Eastern Europe, making his security argument objectively stronger','Since the two sources completely contradict each other, one of the leaders must be lying about the situation in Eastern Europe'],c:1,fb:'Treating Western rhetoric as "evidence-based" and Soviet as "emotional" is itself a bias. BOTH sources are carefully constructed rhetoric. BOTH use real facts selectively.',tip:'Source comparison: (1) What does each argue? (2) What language techniques? (3) Why do they differ?'},
+  {s:'The Breakdown',d:'e',q:'"Source B is unreliable because it comes from Pravda, a communist newspaper." Evaluate this statement.',o:['Correct — since Pravda only published government-approved content, it cannot provide any accurate information about what actually happened','Incorrect — Pravda is valuable precisely because it reveals how the Soviet government wanted events understood, which is itself important historical evidence','Correct — historians should always prioritise sources from countries with a free press, since democratic newspapers are inherently more balanced and accurate','Incorrect — all newspapers during the Cold War period were equally biased, so Pravda should be treated with exactly the same level of trust as any Western source'],c:1,fb:'A state-controlled source cannot give you an objective account — but it CAN give you the official Soviet position, which is exactly what you need when studying Soviet propaganda and justifications.',tip:'NEVER write "biased so unreliable." Instead: "Valuable for understanding the Soviet perspective because... Limited because..."'},
+  {s:'The Response',d:'r',q:'What did the Truman Doctrine commit the USA to?',o:['Economic aid to rebuild war-damaged European economies and promote free international trade','Military and financial support to any democratic country under threat from communism anywhere in the world','Negotiating a shared system of control over Eastern Europe with the Soviet Union','Creating a defensive military alliance with Western European nations based on collective security'],c:1,fb:'All four describe real Cold War policies — only B is the Truman Doctrine. A = Marshall Plan, D = NATO. Knowing the differences between them is essential.',tip:'Truman Doctrine = military/political. Marshall Plan = economic. NATO = collective defence. Don\'t confuse them.'},
+  {s:'The Response',d:'ap',q:'The Marshall Plan offered aid to the USSR and its satellites. Why was this strategically significant?',o:['It demonstrated genuine American generosity and a sincere desire to rebuild all of Europe equally regardless of ideology','It created a double bind for Stalin — accepting meant allowing Western economic influence into Eastern Europe, while refusing made communism look like it kept people in poverty','It was primarily designed to gain direct access to Eastern European raw materials and cheap labour for American industrial expansion','It was a purely symbolic diplomatic gesture with no real strategic purpose since everyone knew the USSR would refuse'],c:1,fb:'The double bind was the point. Accept and Western influence follows. Refuse and people see the West recovering while the East stagnates. Czechoslovakia wanted to accept — Stalin blocked them.',tip:'Link Truman Doctrine + Marshall Plan: the stick (military support) and the carrot (economic prosperity).'},
+  {s:'The Response',d:'an',q:'Czechoslovakia wanted Marshall Plan aid. Stalin prevented it. What does this reveal?',o:['That Czechoslovakia had already secretly committed to leaving the communist bloc and becoming a full Western ally','That satellite states lacked genuine sovereignty — even when they wanted to act independently, Moscow controlled the major decisions','That the Marshall Plan was genuinely economically harmful and Stalin was protecting his allies from American exploitation','That Stalin and Czechoslovakia had a private diplomatic agreement that the aid would eventually be accepted later'],c:1,fb:'A supposedly sovereign country overruled by Moscow reveals the true nature of the Soviet bloc — control, not just mutual security.',tip:'"Czechoslovakia wanted to accept but Stalin prevented it" — this single specific fact is more powerful than pages of general claims.'},
+  {s:'The Response',d:'u',q:'Why did NATO and the Warsaw Pact make the Cold War MORE dangerous?',o:['They forced smaller European countries to dramatically increase military spending, weakening their economies and creating instability','Any local conflict between members could pull entire nuclear-armed alliances into war — a border crisis anywhere could escalate into global nuclear conflict','They completely eliminated all diplomatic communication channels between East and West, making peaceful resolution impossible','They were primarily symbolic propaganda organisations with limited real military capability, but their rhetoric increased public fear'],c:1,fb:'The core danger was collective security as an escalation mechanism: attack one member means war with the entire nuclear-armed alliance.',tip:'Explain SIGNIFICANCE: they formalised the division and created permanent risk that any local crisis could become a global catastrophe.'},
+  {s:'The Verdict',d:'r',q:'When did the three interpretations of Cold War origins emerge?',o:['All three emerged simultaneously in the 1950s as historians immediately debated the evidence from different perspectives','Orthodox in the 1950s during the Cold War itself; revisionist in the 1960s during Vietnam; post-revisionist in the 1980s with declassified documents and the benefit of hindsight','Revisionist came first in the 1940s as the war ended; orthodox responded in the 1970s; post-revisionist only appeared after the Cold War ended in 1991','All three are modern interpretations that only emerged in the 2000s when Soviet archives were fully opened to researchers'],c:1,fb:'The sequence matters: orthodox came FIRST (1950s), revisionist CHALLENGED it (1960s Vietnam era), post-revisionist SYNTHESISED both (1980s with new evidence).',tip:'Knowing WHEN each emerged and WHY shows historiographical awareness — the highest-level exam skill.'},
+  {s:'The Verdict',d:'u',q:'What is the key argument of the revisionist interpretation?',o:['The USSR bears sole responsibility because of Soviet expansion into Eastern Europe and Stalin\'s systematic breaking of Yalta promises','The USA was primarily to blame — containment, the Marshall Plan as economic imperialism, and the atomic bomb as nuclear diplomacy were aggressive provocations that caused Soviet defensiveness','Both superpowers share equal responsibility due to mutual misunderstanding and the inescapable security dilemma','The Cold War was entirely inevitable due to the ideological divide and therefore no meaningful blame can be assigned'],c:1,fb:'Revisionism emerged from historians who, during Vietnam, questioned whether American foreign policy was really principled. They reinterpreted the Marshall Plan as economic self-interest and the bomb as intimidation.',tip:'Know each interpretation\'s core argument AND the historical context that produced it.'},
+  {s:'The Verdict',d:'e',q:'"Who was to blame?" Which essay approach earns the highest marks in a CAPS exam?',o:['Present the orthodox interpretation with detailed evidence of Soviet expansion, arguing the USSR was clearly and solely responsible','Present the revisionist interpretation with detailed evidence of American aggression, arguing the USA provoked the entire conflict','Present all three historiographical interpretations with specific evidence for each, then give your own supported judgement about which you find most convincing and why','Argue that the Cold War was historically inevitable due to the ideological divide, making the question of individual blame meaningless'],c:2,fb:'Options A and B only show one perspective. Option D avoids the question entirely. The third approach demonstrates HISTORIOGRAPHICAL AWARENESS — the highest-level thinking the exam rewards.',tip:'Structure: (1) Intro with line of argument. (2) Orthodox case + evidence. (3) Revisionist case + evidence. (4) Post-revisionist case + evidence. (5) Your conclusion.'},
+  {s:'The Verdict',d:'e',q:'"The post-revisionist view is correct because it came last and had the most evidence." Evaluate this reasoning.',o:['This is strong reasoning — the most recent interpretation is always the most accurate because historians have access to more complete information','This is flawed reasoning — while post-revisionism benefits from more evidence and hindsight, being more recent does not automatically make an interpretation correct, and all three remain actively debated by scholars','This is correct — the orthodox and revisionist interpretations have been definitively disproven by evidence from opened Soviet archives','This reasoning is irrelevant — all interpretations are automatically equally valid regardless of when they emerged or what evidence supports them'],c:1,fb:'More evidence is an advantage, but it does not settle the debate. Historians STILL disagree. History is not a science where new data proves one answer — it is an ongoing interpretive conversation.',tip:'Show the examiner you understand historiography is a DEBATE, not a progression toward "the truth."'}
+];
+
+var SECTIONS=['The Hook','The Alliance','The Breakdown','The Response','The Verdict'];
+var DL={r:'Remember',u:'Understand',ap:'Apply',an:'Analyse',e:'Evaluate'};
+var DC={r:'chip-r',u:'chip-u',ap:'chip-ap',an:'chip-an',e:'chip-e'};
+var LL=['A','B','C','D'];
+
+// Commentary banks
+var STREAK_MSGS={2:'On a roll.',3:'Three in a row!',4:'Unstoppable.',5:'Five-streak. Cold War scholar.'};
+var CORRECT_MSGS=['Got it.','Nailed it.','Sharp.','Exactly right.','Textbook answer.','Clean.','That\'s the one.'];
+var WRONG_MSGS=['Not quite.','Close, but no.','Read the feedback.','Tricky one.','Review this.'];
+var PERFECT_MSGS=['Perfect section. Flawless.','Full marks on this section.','100% — nothing got past you.'];
+
+var st={view:'home',filter:'all',qs:[],idx:0,ans:{},tmp:null,streak:0,bestStreak:0};
+var app=document.getElementById('app');
+
+function render(){window.scrollTo({top:0,behavior:'auto'});if(st.view==='home')rHome();else if(st.view==='quiz')rQuiz();else if(st.view==='results')rResults();}
+
+function rHome(){
+  var h='<div class="home-header"><div class="home-eyebrow">Kula Revise · Grade 11 History</div><div class="home-title">Cold War Origins</div><div class="home-sub">Revision Quiz — 20 questions across 5 sections</div><div class="home-rule"></div></div>';
+  h+='<div class="home-intro"><div class="home-intro-label">How it works</div><p>20 questions covering everything from Parts 1–5. Questions range from <strong>Remember</strong> to <strong>Evaluate</strong>. Every answer includes detailed feedback and exam tips. Build your streak for bonus bragging rights.</p></div>';
+  h+='<div class="key-row"><div class="key-item"><span class="chip chip-r">Remember</span><div class="key-desc">Recall facts</div></div><div class="key-item"><span class="chip chip-u">Understand</span><div class="key-desc">Explain why</div></div><div class="key-item"><span class="chip chip-an">Analyse</span><div class="key-desc">Pick apart sources</div></div><div class="key-item"><span class="chip chip-e">Evaluate</span><div class="key-desc">Judge and argue</div></div></div>';
+  h+='<button class="all-btn" onclick="go(\'all\')">All Sections — 20 Questions →</button>';
+  h+='<div class="sect-label">Or drill into one section</div><div class="sect-list">';
+  SECTIONS.forEach(function(s,i){var n=QS.filter(function(q){return q.s===s;}).length;h+='<button class="sect-btn" onclick="go(\''+s+'\')"><span class="sect-num">'+(i+1)+'</span><div class="sect-info"><div class="sect-title">'+s+'</div><div class="sect-sub">'+n+' questions</div></div><span class="sect-arrow">→</span></button>';});
+  h+='</div>';
+  app.innerHTML=h;
+}
+
+function go(f){st.filter=f;st.qs=f==='all'?QS.slice():QS.filter(function(q){return q.s===f;});for(var i=st.qs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=st.qs[i];st.qs[i]=st.qs[j];st.qs[j]=t;}st.idx=0;st.ans={};st.tmp=null;st.streak=0;st.bestStreak=0;st.view='quiz';render();}
+
+function rQuiz(){
+  if(st.idx>=st.qs.length){st.view='results';render();return;}
+  var q=st.qs[st.idx],a=st.ans[st.idx];
+  var correct=0;for(var k in st.ans){if(st.ans[k].ok)correct++;}
+  var pct=(st.idx/st.qs.length)*100;
+  var sk=st.streak,skCl=sk>=5?'fire':sk>=3?'hot':'';
+  var skTxt=sk>=3?'🔥'.repeat(Math.min(sk,5))+' '+sk:sk>0?'🔥 '+sk:'';
+
+  var h='<div class="hud"><div class="hud-row"><div class="hud-left"><div class="hud-progress-bg"><div class="hud-progress-fill" style="width:'+pct+'%"></div></div><span class="hud-count">'+(st.idx+1)+'/'+st.qs.length+'</span></div><div class="hud-right">'+(skTxt?'<span class="hud-streak '+skCl+'">'+skTxt+'</span>':'')+' <span class="hud-score">'+correct+'✓</span></div></div></div>';
+
+  // Commentary
+  var com='';
+  if(a){
+    if(a.ok&&st.streak>=2&&STREAK_MSGS[st.streak])com=STREAK_MSGS[st.streak];
+    else if(a.ok)com=CORRECT_MSGS[Math.floor(Math.random()*CORRECT_MSGS.length)];
+    else com=WRONG_MSGS[Math.floor(Math.random()*WRONG_MSGS.length)];
+  }
+  h+='<div class="commentary" style="color:'+(a?(a.ok?'var(--green)':'var(--coral)'):'transparent')+';">'+com+'</div>';
+
+  h+='<div class="q-wrap"><div class="q-card'+(a?(a.ok?' flash-ok':' flash-no'):'')+'" id="qcard">';
+  h+='<div class="q-meta"><span class="q-section">'+q.s+'</span><span class="chip '+DC[q.d]+'">'+DL[q.d]+'</span></div>';
+  h+='<div class="q-text">'+q.q+'</div>';
+
+  if(!a){
+    q.o.forEach(function(o,i){var sel=st.tmp===i?' sel':'';h+='<button class="q-opt'+sel+'" data-l="'+LL[i]+'" onclick="sel('+i+')">'+o+'</button>';});
+    h+='<div style="margin-top:.6rem;"><button class="btn-p" onclick="sub()" '+(st.tmp===null?'disabled':'')+'>Submit</button></div>';
+  } else {
+    q.o.forEach(function(o,i){var cl='q-opt lk';if(i===q.c)cl+=' cr';else if(a.s===i&&!a.ok)cl+=' wr';h+='<button class="'+cl+'" data-l="'+LL[i]+'">'+o+'</button>';});
+    h+='<div class="q-fb"><div class="q-fb-v '+(a.ok?'c':'w')+'">'+(a.ok?'✓ CORRECT':'✗ INCORRECT')+'</div><p>'+q.fb+'</p>';
+    if(q.tip)h+='<div class="q-fb-tip">'+q.tip+'</div>';
+    h+='</div>';
+  }
+  h+='</div></div>';
+  h+='<div class="q-nav"><button class="btn-p" onclick="nxt()" '+(a?'':'disabled')+' style="padding:.8rem 2.5rem;">Next →</button></div>';
+  app.innerHTML=h;
+}
+
+function sel(i){st.tmp=i;render();}
+function sub(){
+  if(st.tmp===null)return;
+  var q=st.qs[st.idx],ok=st.tmp===q.c;
+  st.ans[st.idx]={s:st.tmp,ok:ok};st.tmp=null;
+  if(ok){st.streak++;if(st.streak>st.bestStreak)st.bestStreak=st.streak;showPop(ok);}
+  else{st.streak=0;showPop(ok);}
+  render();
+}
+function nxt(){st.idx++;st.tmp=null;render();}
+
+function showPop(ok){
+  var el=document.createElement('div');
+  el.className='xp-pop '+(ok?(st.streak>=3?'great':'good'):'miss');
+  el.textContent=ok?(st.streak>=3?'🔥 Streak '+st.streak:'✓'):'✗';
+  document.body.appendChild(el);setTimeout(function(){el.remove();},1100);
+}
+
+function rResults(){
+  var total=st.qs.length,correct=0;for(var k in st.ans){if(st.ans[k].ok)correct++;}
+  var pct=Math.round(correct/total*100);
+  var lvl=pct>=80?'strong':pct>=55?'building':'developing';
+  var msg=pct>=90?'Outstanding. You own this material.':pct>=75?'Strong performance. A few gaps to close.':pct>=55?'Decent foundation. Review the sections where you dropped marks.':'You need to revisit the content. Focus on the sections that caught you out.';
+
+  var h='<div class="res-header"><div class="home-eyebrow">Quiz Complete</div><div class="res-big">'+correct+'<span class="res-den">/'+total+'</span></div><div class="res-pct">'+pct+'%</div><span class="res-badge '+lvl+'">'+lvl.toUpperCase()+'</span>';
+  if(st.bestStreak>=3)h+='<div style="font-family:\'JetBrains Mono\',monospace;font-size:.75rem;color:var(--gold);margin-top:.5rem;">Best streak: '+st.bestStreak+'🔥</div>';
+  h+='<div class="res-msg">'+msg+'</div></div>';
+
+  // Section breakdown
+  h+='<div class="bd"><div class="bd-title">By Section</div>';
+  var sects=st.filter==='all'?SECTIONS:[st.filter];
+  sects.forEach(function(s){
+    var sq=[];st.qs.forEach(function(q,i){if(q.s===s)sq.push(i);});if(!sq.length)return;
+    var sc=0;sq.forEach(function(i){if(st.ans[i]&&st.ans[i].ok)sc++;});
+    var sp=sq.length>0?Math.round(sc/sq.length*100):0;
+    var cls=sp>=75?'good':sp>=50?'ok':'weak';
+    h+='<div class="bd-row"><span class="bd-label">'+s+'</span><div class="bd-bar-bg"><div class="bd-bar '+cls+'" style="width:'+sp+'%"></div></div><span class="bd-score '+cls+'">'+sc+'/'+sq.length+'</span></div>';
+  });
+  h+='</div>';
+
+  // Difficulty breakdown
+  h+='<div class="bd"><div class="bd-title">By Difficulty</div>';
+  ['r','u','ap','an','e'].forEach(function(d){
+    var dq=[];st.qs.forEach(function(q,i){if(q.d===d)dq.push(i);});if(!dq.length)return;
+    var dc=0;dq.forEach(function(i){if(st.ans[i]&&st.ans[i].ok)dc++;});
+    var dp=dq.length>0?Math.round(dc/dq.length*100):0;
+    var cls=dp>=75?'good':dp>=50?'ok':'weak';
+    h+='<div class="bd-row"><span class="bd-label"><span class="chip '+DC[d]+'">'+DL[d]+'</span></span><div class="bd-bar-bg"><div class="bd-bar '+cls+'" style="width:'+dp+'%"></div></div><span class="bd-score '+cls+'">'+dc+'/'+dq.length+'</span></div>';
+  });
+  h+='</div>';
+
+  h+='<div style="text-align:center;margin-top:1rem;"><button class="btn-p" onclick="go(st.filter)" style="margin-right:.5rem;">Retry →</button> <button class="btn-s" onclick="st.view=\'home\';render();">Back to sections</button></div>';
+  app.innerHTML=h;
+}
+
+render();
+</script>
+</body>
+</html>
